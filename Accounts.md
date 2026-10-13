@@ -2,7 +2,7 @@
 
 An account is one SIP identity: user, server, credentials and transport. Several accounts can be enabled and registered at once; one of them is the **default outgoing account**.
 
-![Account pop-up](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/account-popup.png)
+![Account pop-up](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/account-popup.png?v=1)
 
 ## Adding an account
 

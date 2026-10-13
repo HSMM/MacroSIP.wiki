@@ -2,7 +2,7 @@
 
 The Contacts and Call Log tabs work without an account and stay fully usable during a call.
 
-![Contacts with presence](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/contacts-presence.png)
+![Contacts with presence](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/contacts-presence.png?v=1)
 
 ## The contact card
 

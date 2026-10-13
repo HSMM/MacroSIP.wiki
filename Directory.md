@@ -2,7 +2,7 @@
 
 A directory source is a place where MacroSIP looks people up by name or number: your company's LDAP server, a CSV or JSON file on a URL, your Google contacts, or the macOS Contacts app. Results appear in the number field while you type, name incoming callers, and can be imported into Contacts. The pane is Settings › **Directory**.
 
-![Directory search](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/directory-search.png)
+![Directory search](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/directory-search.png?v=1)
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 MacroSIP handles up to four calls at once. Exactly one call is **active** (you hear and speak); the others are on hold. The main window stays 340 × 520 pt: during a call the Dialpad tab turns into the call panel, and the other tabs show a one-line summary bar with the caller's name, the timer and an end button.
 
-![Several calls](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/dialpad-calls.png)
+![Several calls](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/dialpad-calls.png?v=1)
 
 ## Dialing
 
@@ -68,7 +68,7 @@ The quality bars come from RTCP statistics every two seconds: four green bars fo
 
 ## Recording
 
-![Active call with recording](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/call-recording.png)
+![Active call with recording](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/call-recording.png?v=1)
 
 - **Record** in the call panel records the active call; the state line shows a red "REC 00:08" pill. The button is always available.
 - Settings › Recording › **Record all calls automatically** records every call.

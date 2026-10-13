@@ -2,7 +2,7 @@
 
 Settings opens with ⌘, from the MacroSIP menu, the account pop-up or the menu bar icon. It is a standard macOS Settings window with toolbar tabs; changes apply immediately, there is no Save button. The tabs, in order: **General, Accounts, Audio, Network, Codecs, Recording, Calls, Quick keys, Directory**.
 
-![Recording pane](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/settings-recording.png)
+![Recording pane](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/settings-recording.png?v=1)
 
 ## General
 

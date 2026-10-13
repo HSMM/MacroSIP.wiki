@@ -1,6 +1,6 @@
 # Incoming calls
 
-![Incoming call with auto-answer](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/incoming-auto-answer.png)
+![Incoming call with auto-answer](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/incoming-auto-answer.png?v=1)
 
 ## Where a call appears
 
