@@ -6,7 +6,7 @@
 - A Mac with Apple Silicon or Intel. The app and the DMG are universal, so one download runs natively on both.
 - A SIP account: the server address, username and password from your phone provider or PBX administrator. Contacts and the call log work without an account.
 
-Both the Homebrew cask and the DMG become available with the 26.0.0 release. Until then, build the app from source as described in [[Building]].
+Both the Homebrew cask and the DMG are available from the 26.0.0 release; building from source is described in [[Building]].
 
 ## With Homebrew
 
