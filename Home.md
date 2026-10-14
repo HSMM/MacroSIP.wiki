@@ -4,7 +4,7 @@ MacroSIP is a SIP softphone for macOS 14 and newer. It registers several SIP acc
 
 ## Versions
 
-Versions read `YY.MINOR.PATCH`, so the line of 2026 is **26**. The first public release is **26.0.0**; it is being prepared from the current code and contains everything this guide describes.
+Versions read `YY.MINOR.PATCH`, so the line of 2026 is **26**. The first public release is **26.0.0** (14 October 2026); it contains everything this guide describes.
 
 Later releases bring notarization, video, chat, global hotkeys, MicroSIP import, Bluetooth headset buttons and more languages. The full plan is in [docs/ROADMAP.md](https://github.com/HSMM/MacroSIP/blob/main/docs/ROADMAP.md).
 
