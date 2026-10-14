@@ -36,4 +36,4 @@ Later releases bring notarization, video, chat, global hotkeys, MicroSIP import,
 - Issues and feature requests: [github.com/HSMM/MacroSIP/issues](https://github.com/HSMM/MacroSIP/issues)
 - License: GPLv2 or later, because PJSIP is GPLv2+.
 
-A Russian version of this guide starts at [[Главная]].
+A Russian version of this guide starts at [[Главная]]; a Chinese version at [[首页]].
