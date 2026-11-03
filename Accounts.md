@@ -58,6 +58,24 @@ Settings › Accounts lists every account with a status dot, Name (a blue **Defa
 
 **−** removes the selected account after "Delete account “Office”?" — "Its password is removed from Keychain. Call history is kept."
 
+## Importing from MicroSIP
+
+Settings › Accounts › **Import from MicroSIP…** brings in the accounts and contacts of a MicroSIP installation. Nothing else of MicroSIP is read.
+
+1. **Find MicroSIP.ini.** On Windows, MicroSIP keeps it next to MicroSIP.exe or in `%APPDATA%\MicroSIP`. Copy the file to your Mac and choose it in the file picker.
+2. **Check the preview.** A **Contacts.xml** in the same folder is used automatically; the **Contacts file** row lets you choose another file or **Don't import contacts**. The preview lists the accounts to import, the number of contacts, the **Skipped** items (already in MacroSIP, or listed twice in the file) and the **Warnings**. Nothing is written until you press **Import**; **Cancel** changes nothing.
+3. **Enter the passwords.** Accounts are imported switched off. MicroSIP stores its passwords in a form MacroSIP cannot read, so type each password once to switch its account on. **Enter Password…** opens the first imported account in the editor. The others show "Needs password" in Settings › Accounts until a password is saved.
+
+An account without a server in the file does not register, so it needs no password: it is imported as an outgoing-only account and can be switched on without one. An account with neither a server nor a domain is skipped, with a warning.
+
+For scripts and administrators, the same import runs from the command line:
+
+```
+/Applications/MacroSIP.app/Contents/MacOS/MacroSIP --import-microsip MicroSIP.ini [--contacts Contacts.xml] [--dry-run]
+```
+
+`--dry-run` prints the report and writes nothing. The command adds the accounts (switched off, without passwords) and the contacts. It refuses to write while MacroSIP is running, so quit MacroSIP first. It exits with 0 when the import is done, 1 when it was refused or failed, and 2 when the arguments are wrong.
+
 ## The account pop-up
 
 The button above the number field in the main window shows the outgoing account with its registration dot. Click it to open the pop-up:
@@ -80,6 +98,7 @@ The status bar at the bottom of the main window shows one item per enabled accou
 | orange | "Office · retry in 8 s", "Office · retrying…", "Reconnecting…" | A temporary failure (timeout, 5xx, lost connection); the engine retries with backoff. |
 | grey, hollow | account name in grey, "Outgoing only" | Enabled, but **Register with server** is off. |
 | grey, hollow | "Disabled" (Settings only; the account leaves the status bar) | Switched off. |
+| orange | "Needs password" (Settings only; imported from MicroSIP) | Switched off until a password is saved. |
 | grey glyph | "No network" | The Mac has no network path; accounts come back by themselves. |
 
 With one to three enabled accounts there is one item per account. From four on, the bar shows one summary, "4 of 6 online · 2 failed", red when any account failed, orange while some are still connecting, green otherwise; clicking it opens the account pop-up. "No accounts" appears when none exist, "All accounts off" when none is enabled.

@@ -16,12 +16,14 @@ Settings opens with ⌘, from the MacroSIP menu, the account pop-up or the menu 
 | **Updates** | **Check for updates automatically** (once a day, asks before installing), **Include release candidates**, **Check Now**, "Last checked …". See [[Installation]]. |
 | **Advanced › Links** | "Open sip: and tel: links with MacroSIP" with **Make Default** (a warning names another app that handles tel: links). **When a link is opened**: Ask before calling (fills the field) / Call immediately / Only fill the dial field. |
 | **Advanced › Troubleshooting** | **Open Log Folder** (`~/Library/Logs/MacroSIP/MacroSIP.log`, 2 MB per file, 3 files) and **Copy Diagnostics** (versions, accounts and settings, without passwords). |
+| **Debug mode** | Switch, off by default. Writes much more detail to the log, including SIP messages, and the log files grow to 8 MB each. It stays on across launches until you switch it off; if MacroSIP was started with `--log-level`, that level wins and the switch is disabled. See [[Troubleshooting]]. |
+| **Create Archive…** | Saves a ZIP with the log files, the diagnostics report and recent crash reports. Passwords and authentication values are removed from it. See [[Troubleshooting]]. |
 
 The Advanced group is collapsed by default.
 
 ## Accounts
 
-A table with a status dot, **Name** (blue **Default** badge on the default outgoing account), **Address**, **Transport** and **Status** (Registered, Registering…, a short error such as 403, Disabled, Outgoing only, Reconnecting…). Drag to reorder; the order is used in the account pop-up and the status bar. Buttons **+**, **−** (confirms) and **Edit…**; double-click edits. With eight or more accounts a **Filter accounts** field appears. The group "Office · last error" shows the last REGISTER failure with **Retry**. The editor's fields are described in [[Accounts]]; its Advanced group includes the Voicemail rows **Voicemail number** ("Dialled from the menu bar and the status bar.") and **Voicemail indicator (MWI)** ("Shows the number of new messages the server reports.").
+A table with a status dot, **Name** (blue **Default** badge on the default outgoing account), **Address**, **Transport** and **Status** (Registered, Registering…, a short error such as 403, Disabled, Needs password, Outgoing only, Reconnecting…). Drag to reorder; the order is used in the account pop-up and the status bar. Buttons **+**, **−** (confirms) and **Edit…**; double-click edits. **Import from MicroSIP…** at the right of the footer brings in the accounts and contacts of a MicroSIP installation (see [[Accounts]]). With eight or more accounts a **Filter accounts** field appears. The group "Office · last error" shows the last REGISTER failure with **Retry**. The editor's fields are described in [[Accounts]]; its Advanced group includes the Voicemail rows **Voicemail number** ("Dialled from the menu bar and the status bar.") and **Voicemail indicator (MWI)** ("Shows the number of new messages the server reports.").
 
 ## Audio
 
@@ -68,6 +70,7 @@ Footer: "Recordings are saved as M4A (AAC). The temporary WAV files are deleted 
 |---|---|
 | **Incoming calls** | **Reject calls from**: Nobody / Everyone / Numbers not in Contacts / Anonymous callers. "A rejected call never rings. The caller gets 603 Decline and the call log shows “Rejected: rule”." |
 | **During a call** | **When a call comes in during a call**: Call waiting (tone and window) / Window only / Busy (single-call mode). **DTMF method**: Automatic / RFC 2833 / SIP INFO / In-band ("Automatic uses RFC 2833 and falls back to SIP INFO."). **Bring the main window to the front on an incoming call** ("The incoming-call window still appears as well."). |
+| **Global hotkeys** | **Use hotkeys in any app** (off by default), then the **Answer**, **Hang up** and **Mute** key fields. The suggested combinations are ⌃⌥A, ⌃⌥H and ⌃⌥M. See [[Calls]]. |
 | **Auto-answer** | **Answer incoming calls automatically**: Off / All calls / Contacts only. **Delay before answering** in seconds (5). **Honour the server's answer-after request** ("Answers when the PBX sends Call-Info: answer-after=N (intercom, paging), even if the mode is Off."). |
 
 Footer: "Do Not Disturb wins over auto-answer. Auto-answer never answers a second call while you are already on one." See [[Incoming calls]].

@@ -62,6 +62,24 @@ A library message that MacroSIP cannot translate (an LDAP diagnostic) is shown a
 
 MacroSIP writes `~/Library/Logs/MacroSIP/MacroSIP.log` (2 MB per file, 3 files kept). Settings › General › Advanced › **Open Log Folder** reveals it in Finder; **Copy Diagnostics** copies versions, macOS, accounts without passwords and settings to the clipboard ("Diagnostics copied to the clipboard."). For a deeper SIP trace start the app with `open /Applications/MacroSIP.app --args --log-level 5` (0–6). The app also logs to the unified log under the subsystem `com.hsmm.macrosip`.
 
+## Debug mode and the diagnostics archive
+
+Debug mode writes much more detail to the log, including SIP messages. Turn it on when a problem needs a closer look, then send the developers an archive:
+
+1. Open Settings › General › Advanced › Troubleshooting and switch on **Debug mode**. It takes effect at once, without a restart, and stays on across launches until you switch it off. The log files then grow to 8 MB each, with 3 files kept. If MacroSIP was started with `--log-level` or `MACROSIP_LOG_LEVEL`, that level wins: the switch is disabled and shows the level it was started with.
+2. Reproduce the problem: make the call, or try the registration, that fails.
+3. Click **Create Archive…** in the same group and choose where to save the ZIP. The default name is `MacroSIP-diagnostics-YYYYMMDD-HHmm.zip`, on the Desktop. When the archive is saved, MacroSIP shows it in Finder with the banner "Diagnostics archive saved: …".
+4. Send the ZIP with your issue report, as described in *Reporting an issue* below. Send it only to someone you trust.
+5. Switch **Debug mode** off. Until you do, the log keeps growing.
+
+The archive contains:
+
+- `logs/`: all the log files, including the rotated ones;
+- `diagnostics.txt`: the diagnostics report (versions, accounts, settings and log level);
+- `crash-reports/`: MacroSIP crash reports from the last 30 days, at most 5, included as they are.
+
+Phone numbers and server addresses stay in the archive. Passwords and authentication values are removed from the copies: digest response, nonce, cnonce and opaque values, Basic and Bearer credentials, and passwords in URLs are replaced with `<redacted>`. The log files on your Mac are not changed.
+
 ## Where settings and contacts are stored
 
 | What | Where |

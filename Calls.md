@@ -77,4 +77,18 @@ The quality bars come from RTCP statistics every two seconds: four green bars fo
 - Files are M4A (AAC), named like `2026-10-10 14.52 Alesia Kazlouskaya (in).m4a`, in `~/Music/MacroSIP Recordings` or the folder you choose. If the conversion fails the WAV is kept and a banner says so.
 - A call log entry with a recording shows a play button and an inline player; the context menu adds **Play recording** and **Show in Finder** ([[Contacts and call log]]).
 
-Headset buttons (answer, hang up, hold, mute and redial from a USB headset) are described in [[Audio]]. Video calls and global hotkeys are planned for later releases.
+Headset buttons (answer, hang up, hold, mute and redial from a USB headset) are described in [[Audio]]. Video calls are planned for later releases.
+
+## Global hotkeys
+
+Global hotkeys answer, hang up and mute a call while another app is in front, so you do not have to switch to MacroSIP. They are off by default. Turn on **Use hotkeys in any app** in Settings › Calls › **Global hotkeys**; the first time, the three fields fill in with the suggested combinations:
+
+| Field | Suggested | What a press does |
+|---|---|---|
+| **Answer** | ⌃⌥A | Answers the call that has been ringing longest. The active call is held first. |
+| **Hang up** | ⌃⌥H | Ends the current call. With no connected call, declines the oldest ringing call. In a conference, ends the whole conference. |
+| **Mute** | ⌃⌥M | Turns the microphone of the current call off or on. In a conference, all legs. |
+
+To change a combination, click its field and press the new keys; Esc cancels and Delete clears it. A combination needs ⌘, ⌃ or ⌥, one combination cannot serve two actions, and combinations used by MacroSIP's menus or by standard macOS shortcuts are refused with a short reason under the field. If macOS refuses a saved combination, that field says so and the other two keep working.
+
+Hotkeys need no permission. They do nothing when there is no call to act on. macOS does not report when another app uses the same keys, so that app can receive the press too; choose keys that no other app uses.

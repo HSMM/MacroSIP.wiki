@@ -75,4 +75,4 @@ Example layout for a small office:
 | Conference room | 700 | Add to conference | off |
 | Pickup | *8 | DTMF | off |
 
-The keys are stored with the other settings in `~/Library/Application Support/MacroSIP/`. Global hotkeys that work while another app is frontmost are planned for a later release.
+The keys are stored with the other settings in `~/Library/Application Support/MacroSIP/`. Global hotkeys for answer, hang up and mute also work while another app is frontmost; see [[Calls]].

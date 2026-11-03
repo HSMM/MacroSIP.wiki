@@ -4,15 +4,15 @@ MacroSIP is a SIP softphone for macOS 14 and newer. It registers several SIP acc
 
 ## Versions
 
-Versions read `YY.MINOR.PATCH`, so the line of 2026 is **26**. The first public release is **26.0.0** (14 October 2026); it contains everything this guide describes. **26.0.1** (the same day) ships the interface in English and Russian only.
+Versions read `YY.MINOR.PATCH`, so the line of 2026 is **26**. The current release is **26.1.0** (3 November 2026); it adds global hotkeys, import from MicroSIP, and debug mode with a diagnostics archive. The first public release was **26.0.0** (14 October 2026). **26.0.1** (the same day) ships the interface in English and Russian only.
 
-Later releases bring notarization, video, chat, global hotkeys, MicroSIP import and Bluetooth headset buttons. The full plan is in [docs/ROADMAP.md](https://github.com/HSMM/MacroSIP/blob/main/docs/ROADMAP.md).
+Later releases bring notarization, video, chat and Bluetooth headset buttons. The full plan is in [docs/ROADMAP.md](https://github.com/HSMM/MacroSIP/blob/main/docs/ROADMAP.md).
 
 ## User guide
 
 - [[Installation]] — requirements, Homebrew or DMG, the first launch, updates, the log file.
-- [[Accounts]] — adding a SIP account, the Advanced group, several accounts, the account pop-up, status bar states.
-- [[Calls]] — dialing, the call panel, hold, mute, DTMF, transfers, several calls, conference, volumes, quality, recording.
+- [[Accounts]] — adding a SIP account, the Advanced group, several accounts, importing from MicroSIP, the account pop-up, status bar states.
+- [[Calls]] — dialing, the call panel, hold, mute, DTMF, transfers, several calls, conference, volumes, quality, recording, global hotkeys.
 - [[Incoming calls]] — the floating window and notification, auto-answer, Do Not Disturb, deny rules, the voicemail indicator.
 - [[Contacts and call log]] — the contact card, favourites, presence, call log entries and playback.
 - [[Directory]] — LDAP, URL (CSV or JSON), Google Contacts and macOS Contacts sources, search and import.
@@ -20,7 +20,7 @@ Later releases bring notarization, video, chat, global hotkeys, MicroSIP import 
 - [[Audio]] — devices, headset buttons, ringtone, hold music, sound events, audio test, echo cancellation, codecs, network settings that affect audio.
 - [[Settings]] — every pane and every row, in order.
 - [[Menu bar]] — the status item, its menu, the Dock badge.
-- [[Troubleshooting]] — first launch, microphone, 403 and 401, TLS, one-way audio, logs, where data is stored, how to report an issue.
+- [[Troubleshooting]] — first launch, microphone, 403 and 401, TLS, one-way audio, logs, debug mode and the diagnostics archive, where data is stored, how to report an issue.
 
 ## For developers
 
