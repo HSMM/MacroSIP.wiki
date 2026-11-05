@@ -8,7 +8,7 @@ Everything on this page lives in Settings › Audio, Settings › Codecs and Set
 |---|---|
 | **Microphone** | Popup with every input device plus **System default**; a live level meter next to it (green segments, the top one yellow near clipping) shows that the right microphone is picked. |
 | **Speaker** | Popup with every output device plus **System default**. The test tone is in the Audio test group below. |
-| **Ringtone device** | Output for the ringtone only: "Ring through the speakers even when a headset is used for calls." |
+| **Ringtone device** | Output for the ringtone only: "Plays the ringtone through the speakers even when calls use a headset." |
 | **Switch to a headset when it is connected** | On by default. "Uses a newly connected headset for calls until it is unplugged." |
 | **Headset buttons** | On by default. Answer, hang up, hold, mute and redial from the call controls of a USB headset; the secondary text reads "Connected: Jabra Evolve2 65" or "No headset with call controls". Details below. |
 
@@ -36,15 +36,22 @@ Limitations: Bluetooth headsets whose buttons speak the hands-free profile (HFP)
 
 ## Ringtone
 
-**Sound**: **Classic**, **Digital**, **Soft** (built in) or **Custom file…** (WAV, AIFF, M4A, MP3); the popup then shows "Custom: office-bell.m4a". **Play** previews it. **Volume** is a slider from 0 to 100 %, applied live and used by the preview. Call waiting uses a short tone in the earpiece instead of the ringtone; see [[Calls]].
+**Sound** in Settings › Audio › Ringtone chooses what rings for an incoming call:
+
+- **Classic**, **Digital** and **Soft** are three different built-in melodies.
+- **Custom file…** takes a WAV, AIFF, M4A or MP3 file ("“Custom file…” accepts WAV, AIFF, M4A and MP3."); the popup then shows "Custom: office-bell.m4a". MacroSIP converts the file once and reuses the result, so a long file does not slow the next call.
+- **Play** previews the real choice, at the volume set below, on the ringtone device.
+- A file that cannot be read keeps the previous choice, and the group says why: "The ringtone file could not be used: …".
+
+**Volume** is a slider from 0 to 100 %, applied live and used by the preview. The ring itself comes out of the **Ringtone device** (see Devices above). Call waiting uses a short tone in the earpiece instead of the ringtone; see [[Calls]]. If the ringtone you hear is not the one you chose, see [[Troubleshooting]].
 
 ## Hold music
 
-**Source** in Settings › Audio › Hold music is what the caller hears while you hold the call: **Built-in** (a short looping melody, the default), **Custom file…** (WAV, AIFF, M4A, MP3 and anything else macOS can read; the popup then shows "Custom: office-hold.m4a") or **Off** (silence). "The caller hears this while on hold." A change applies at once, also to calls already on hold. A file that cannot be read keeps the previous source; the group footer and a banner say "The file could not be used: …". The music goes to the held call only: you do not hear it, and it is not written into recordings. See also [[Calls]] and, if the caller hears something else, [[Troubleshooting]].
+**Source** in Settings › Audio › Hold music is what the caller hears while you hold the call: **Built-in** (a short looping melody, the default), **Custom file…** (WAV, AIFF, M4A, MP3 and anything else macOS can read; the popup then shows "Custom: office-hold.m4a") or **Off** (silence). "The other party hears this while the call is on hold." A change applies at once, also to calls already on hold. A file that cannot be read keeps the previous source; the group footer and a banner say "The file could not be used: …". The music goes to the held call only: you do not hear it, and it is not written into recordings. See also [[Calls]] and, if the caller hears something else, [[Troubleshooting]].
 
 ## Sound events
 
-Four switches in Settings › Audio › Sound events, all off by default. "Short beeps on the speaker; the other side never hears them." The beeps play on the speaker chosen for calls and never reach a call or a recording.
+Four switches (a fifth, **New message**, appears while Messages is on) in Settings › Audio › Sound events, all off by default. "Short beeps on the speaker; the other party does not hear them." The beeps play on the speaker chosen for calls and never reach a call or a recording.
 
 | Switch | When the sound plays |
 |---|---|
@@ -52,14 +59,15 @@ Four switches in Settings › Audio › Sound events, all off by default. "Short
 | **Dial pad key presses** | The DTMF tone of the key pressed on the dial pad while no call is active ("+" has no tone). During a call the keypad sends DTMF to the other side instead. |
 | **New voicemail** | Three beeps when an account's voicemail indicator reports more new messages than before (see [[Incoming calls]]). |
 | **Registration error and lost network** | Two low beeps when a registration fails or the network path goes away, at most once every 10 seconds. |
+| **New message** | Two short high beeps when a text message arrives; not during Do Not Disturb, at most once every 2 seconds. The row exists only while messages are switched on ([[Messages]]). |
 
 ## Audio test
 
-Settings › Audio › Audio test has one row, **Speaker and microphone**: "Test plays two notes on the speaker for 2 seconds; the meter shows the microphone." **Test** plays two notes (660 and 880 Hz) on the speaker chosen in Devices (**System default** is the call output); a second press restarts it. If the chosen speaker has been unplugged, the tone plays on the system default instead. The meter beside the button is the live microphone level, the same as in the Microphone row. The tone never reaches a call or a recording.
+Settings › Audio › Audio test has one row, **Speaker and microphone**: "Plays two notes on the speaker for 2 seconds; the meter shows the microphone level." **Test** plays two notes (660 and 880 Hz) on the speaker chosen in Devices (**System default** is the call output); a second press restarts it. If the chosen speaker has been unplugged, the tone plays on the system default instead. The meter beside the button is the live microphone level, the same as in the Microphone row. The tone never reaches a call or a recording.
 
 ## Echo cancellation and voice processing
 
-**Echo cancellation** is on by default: "Turn off only when using a headset with its own echo cancellation."
+**Echo cancellation** is on by default: "Turn it off only if your headset cancels echo itself."
 
 With the default input and output devices the audio runs through the system.s voice-processing unit, which adds noise suppression and automatic gain control; there is no switch for it. When you choose a non-default device by hand the engine.s built-in echo canceller is used instead.
 
@@ -82,8 +90,8 @@ Settings › Codecs lists the codecs in order of preference; the order is what i
 
 ### Opus switches
 
-- **Packet-loss correction (FEC)**, on: "adds a little data so lost packets can be repaired; keep it on for Wi-Fi and mobile networks."
-- **Silence suppression (DTX)**, off: "sends nothing during pauses to save bandwidth, but can clip the start of a word; turn it on only when bandwidth is tight."
+- **Packet-loss correction (FEC)**, on: "repairs lost packets for a little extra data; keep it on for Wi-Fi and mobile networks."
+- **Silence suppression (DTX)**, off: "saves bandwidth during pauses but can clip the start of a word; use it only on a slow connection."
 
 Both are disabled while Opus is unchecked and apply at once to new and renegotiated streams.
 
@@ -92,13 +100,13 @@ Both are disabled while Opus is unchecked and apply at once to new and renegotia
 | Setting (Settings › Network) | Default | Why it matters for audio |
 |---|---|---|
 | **STUN server** | empty | Lets the engine learn its public address behind NAT. "Leave empty if you are not behind NAT." |
-| **Use ICE** | on | "Finds a working media path through NAT. Uses the STUN server above." |
-| **Use rport** | on | "Asks the server to reply to the address and port it sees. Helps behind NAT." |
+| **Use ICE** | on | "Helps audio get through NAT. Uses the STUN server above." |
+| **Use rport** | on | "Helps behind NAT: the server replies to the address you are calling from." |
 | **Keep-alive interval** | 15 s | "Keeps NAT bindings open between registrations." |
-| **Port range** (RTP) | start 4000, 1000 ports | "Audio uses this range. Each call needs two ports; 1024–65535." Open or forward this range on a firewall. Applies after the engine restart offered in the pane. |
+| **Port range** (RTP) | start 4000, 1000 ports | "Ports for call audio, 1024–65535. Each call needs two." Open or forward this range on a firewall. Applies after the engine restart offered in the pane. |
 | **Local SIP port** | 5060 | 0 picks a free port. Changing it re-registers all accounts. |
 
-Transport (UDP/TCP/TLS) and SRTP are per account; see [[Accounts]].
+Transport (UDP/TCP/TLS) and SRTP are per account; see [[Accounts]]. A server addressed by a private IP address does not use STUN at all (see [[Accounts]]).
 
 ## Troubleshooting one-way audio
 

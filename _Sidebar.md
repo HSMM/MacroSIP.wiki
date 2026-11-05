@@ -19,6 +19,7 @@
   - [Do Not Disturb](Incoming-calls#do-not-disturb)
   - [Deny rules](Incoming-calls#deny-rules)
 - [[Contacts and call log]]
+- [[Messages]]
 - [[Directory]]
 - [[Quick keys]]
 - [[Audio]]
@@ -37,6 +38,8 @@
 
 **Русский**
 - [[Главная]]
+- [[Сообщения]]
 
 **中文**
 - [[首页]]
+- [[消息]]

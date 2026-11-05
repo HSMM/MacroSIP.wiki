@@ -65,6 +65,7 @@ Demo states by area (the full list is in the header of `Model/DemoState.swift`):
 - Quick keys: `quick-keys`, `quick-keys-bottom` (writes `-main.png` and `-settings.png`).
 - Contact card: `contact-card`, `contact-card-new` (writes `-card.png`).
 - Directory (`MockDirectory`): `directory`, `directory-done`, `directory-incoming`, `directory-sheet`, `directory-sheet-url`, `directory-sheet-google`, `directory-sheet-macos`, `directory-import`, `directory-selftest`.
+- Messages (`MockEngine` answers after 0.6 s): `messages`, `messages-conversation`, `messages-failed`, `messages-new`, `messages-empty`, `messages-many`, `messages-selftest`. Every one of them switches messages on in the demo settings; `messages-selftest` runs only the message checks that `selftest` also includes (off: dropped, no tab; on: stored; off again: hidden).
 - Housekeeping: `selftest`, `quit` (checks that shutdown does not hang).
 
 **Demo self-test.** `--demo-state selftest` drives the model the way the views do, through the mock engine, and records a `PASS` or `FAIL` line per check: registration states (one account registered, one failed with 403), calling and connected states, the caller's name resolved from a contact, mute, hold and resume, two calls with hold switching, attended transfer, recording playback, account tests, the status summary, and more. The result goes to stdout, or to `<prefix>-selftest.txt` with `--snapshot`, and the app quits. `--demo-state directory-selftest` runs only the directory part: suggestions in the number field, caller lookup, import and merge.

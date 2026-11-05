@@ -1,6 +1,6 @@
 # Contacts and call log
 
-The Contacts and Call Log tabs work without an account and stay fully usable during a call.
+The Contacts and Call Log tabs work without an account and stay fully usable during a call. With messages switched on ([[Messages]]), the context menu of a contact and of a call log entry also has **Send Message**, which opens the conversation with that number.
 
 ![Contacts with presence](https://raw.githubusercontent.com/HSMM/MacroSIP/main/docs/screenshots/light/contacts-presence.png?v=1)
 

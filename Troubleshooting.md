@@ -37,6 +37,21 @@ MacroSIP reads the HID telephony controls of USB headsets (hook, flash, hold, mu
 
 Check **Source** in Settings › Audio › Hold music: **Off** sends silence. Many PBXs replace what a phone sends on hold with their own music, so the caller hears the server's music instead of MacroSIP's; that is a server setting. A file the engine could not read keeps the previous source and the group footer names the reason ("The file could not be used: …"). You never hear the hold music yourself.
 
+## The ringtone is not the one I chose
+
+1. Open Settings › Audio › Ringtone and press **Play**. The preview plays the real choice at the chosen volume, so what you hear is what an incoming call will ring with. **Classic**, **Digital** and **Soft** are three different melodies.
+2. If the popup shows your own file ("Custom: office-bell.m4a") but the old sound plays, look under the group for "The ringtone file could not be used: …". A file that cannot be read (damaged, protected, or a format macOS cannot open) keeps the previous choice. Use a WAV, AIFF, M4A or MP3 file.
+3. No sound at all: check **Volume** (0 is silent) and **Ringtone device**; it is the output for the ring only and may point at a headset or another speaker.
+4. Before 26.3 the chosen melody was used by the preview only and calls always rang with the default one. Update to 26.3.0 or newer ([[Installation]]).
+
+See [[Audio]].
+
+## A message shows Sent but the phone did not get it
+
+**Sent** only means that the SIP server (or the other party) accepted the message. It does not say that a phone received it: delivery to a mobile depends on the server and what is behind it (for SMS through Asterisk `chan_dongle`: the modem, the SIM and the carrier). Check the server's log. A message that was not accepted shows **Not sent** with the reason and **Retry** instead. See [[Messages]].
+
+If there is no Messages tab at all, messages are off: switch on **Text messages (SIP MESSAGE)** in Settings › General.
+
 ## Caller names are wrong or missing
 
 The name comes from the SIP display name, then from a contact matching any of its numbers, then from a directory source asked for at most one second. Add the number to a contact, or add a directory source ([[Directory]]).

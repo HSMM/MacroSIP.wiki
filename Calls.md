@@ -72,9 +72,9 @@ The quality bars come from RTCP statistics every two seconds: four green bars fo
 
 - **Record** in the call panel records the active call; the state line shows a red "REC 00:08" pill. The button is always available.
 - Settings › Recording › **Record all calls automatically** records every call.
-- **Channels**: **Mono** mixes both sides into one channel; **Stereo** keeps you on the left channel and the caller (every conference participant) on the right.
-- Settings › Recording › Notice tone › **Play a notice tone while recording** (off by default) adds a short beep that both sides hear and that is written into the recording: one second after a recording starts and then **Every** 15 seconds (5–60). "A short beep every 15 seconds tells both sides that the call is recorded." Switching it on applies to recordings in progress; while the recorded call is on hold nothing is recorded and no beep is played.
-- Files are M4A (AAC), named like `2026-10-10 14.52 Alesia Kazlouskaya (in).m4a`, in `~/Music/MacroSIP Recordings` or the folder you choose. If the conversion fails the WAV is kept and a banner says so.
+- **Channels**: **Mono** mixes both sides into one channel; **Stereo** keeps you on the left channel and the caller (every conference participant) on the right. Since 26.2 both channels are written together from the same audio, so your side and the far side stay aligned for the whole call, also after hold and resume and when one side was silent for a while.
+- Settings › Recording › Notice tone › **Play a notice tone while recording** (off by default) adds a short beep that both sides hear and that is written into the recording: one second after a recording starts and then **Every** 15 seconds (5–60). "A short beep every 15 seconds tells both sides that the call is recorded." Switching it on applies to recordings in progress; while the recorded call is on hold nothing is recorded (no silence is added to the files) and no beep is played.
+- Files are M4A (AAC), named like `2026-10-10 14.52 Name or number (in).m4a`, in `~/Music/MacroSIP Recordings` or the folder you choose. If the conversion fails the WAV is kept and a banner says so.
 - A call log entry with a recording shows a play button and an inline player; the context menu adds **Play recording** and **Show in Finder** ([[Contacts and call log]]).
 
 Headset buttons (answer, hang up, hold, mute and redial from a USB headset) are described in [[Audio]]. Video calls are planned for later releases.

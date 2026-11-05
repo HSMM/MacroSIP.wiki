@@ -49,7 +49,7 @@ The main window's status bar has two related items at its right end: an envelope
 
 ## Dock badge
 
-The Dock icon carries the same red count of unseen missed calls as the menu bar icon and the Call Log tab, and clears with them when the Call Log tab is opened.
+The Dock icon carries one red count: the unseen missed calls (the same as the menu bar icon and the Call Log tab, clearing when the Call Log tab is opened) plus, when messages are switched on, the unread messages, which fall as you read the conversations ([[Messages]]). The menu bar icon counts missed calls only.
 
 ## Keep running in the menu bar
 

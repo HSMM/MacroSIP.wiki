@@ -42,6 +42,8 @@ Everything else is folded into a collapsed **Advanced** disclosure. It opens by 
 
 STUN, ICE, the local SIP port and keep-alive are not per account; they live in Settings › Network (see [[Settings]]).
 
+**Private servers do not use STUN.** An account whose server is addressed by a private IP address (10.x, 172.16–31.x, 192.168.x or 100.64–127.x, such as an office PBX on the LAN or over a VPN) does not use the STUN server from Settings › Network. The first registration then carries the Mac's own address instead of the public one that STUN would find, because a server inside your network cannot be reached through that public address; the server does not have to correct it, and incoming calls also arrive from a server that does not rewrite it. Nothing to set: this applies on its own, from 26.2.
+
 ## The Test button
 
 **Test** is enabled once SIP server, Username and Password are filled. It registers with a temporary account and shows the result inline:

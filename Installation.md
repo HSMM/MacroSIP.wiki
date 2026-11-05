@@ -50,9 +50,9 @@ The app updates itself.
 
 | What | Where | Behaviour |
 |---|---|---|
-| Daily check | automatic | MacroSIP checks once a day and asks before installing. |
+| Automatic check | automatic | MacroSIP checks at launch and then once a day, and asks before installing. |
 | Check right away | MacroSIP menu › **Check for Updates…**, or Settings › General › Updates › **Check Now** | The last check date is shown as "Last checked …" or "Not checked yet". |
-| Turn the daily check off | Settings › General › Updates › **Check for updates automatically** | "Once a day. MacroSIP asks before installing an update." |
+| Turn the automatic check off | Settings › General › Updates › **Check for updates automatically** | "At launch and once a day. MacroSIP asks before installing an update." |
 | Release candidates | Settings › General › Updates › **Include release candidates** | "Test builds of the next version, offered before it is final." On by default when the running build is itself a release candidate, otherwise off. |
 
 Updates are signed (EdDSA) and verified before they are installed, and the updated app opens without the first-launch dialog. An update found during a call waits until the last call ends; "Install and Relaunch" during a call waits too. Quitting with a call in progress asks "End the call and quit?".
