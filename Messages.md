@@ -1,6 +1,6 @@
 # Messages
 
-MacroSIP can send and receive text messages over SIP (the SIP `MESSAGE` method). A message is plain text (UTF-8, so Cyrillic and any other language work) and goes through one of your accounts to the SIP server or directly to the other party. SMS that an Asterisk server forwards with `chan_dongle` arrive as ordinary messages, and your replies go back the same way.
+MacroSIP can send and receive text messages over SIP (the SIP `MESSAGE` method). A message is plain text (UTF-8, so Cyrillic and any other language work) and goes through one of your accounts to the SIP server or directly to the other party. SMS that an Asterisk server forwards with `chan_dongle` arrive as ordinary messages, and your replies go back the same way. The Asterisk and FreePBX setup is described in [[Asterisk-and-FreePBX-SMS|Asterisk and FreePBX: SMS through chan_dongle]].
 
 Messages are **off by default**. Until you switch them on there is no Messages tab and no Send Message item, and incoming messages are ignored.
 

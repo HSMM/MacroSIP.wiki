@@ -20,6 +20,7 @@
   - [Deny rules](Incoming-calls#deny-rules)
 - [[Contacts and call log]]
 - [[Messages]]
+  - [SMS through chan_dongle](Asterisk-and-FreePBX-SMS)
 - [[Directory]]
 - [[Quick keys]]
 - [[Audio]]
@@ -39,7 +40,9 @@
 **Русский**
 - [[Главная]]
 - [[Сообщения]]
+  - [SMS через chan_dongle](Asterisk-и-FreePBX-SMS)
 
 **中文**
 - [[首页]]
 - [[消息]]
+  - [通过 chan_dongle 收发短信](Asterisk-与-FreePBX-短信)
