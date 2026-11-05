@@ -23,7 +23,7 @@ Later releases bring notarization and video. The full plan is in [docs/ROADMAP.m
 - [[Incoming calls]] — the floating window and notification, auto-answer, Do Not Disturb, deny rules, the voicemail indicator.
 - [[Contacts and call log]] — the contact card, favourites, presence, call log entries and playback.
 - [[Messages]] — text messages over SIP, SMS from Asterisk, statuses, notifications, limits.
-- [[Asterisk-and-FreePBX-SMS|Asterisk and FreePBX: SMS through chan_dongle]] — the PBX side of SMS: dialplan and endpoint settings.
+- [[Asterisk-and-FreePBX-SMS]] — the PBX side of SMS: dialplan and endpoint settings.
 - [[Directory]] — LDAP, URL (CSV or JSON), Google Contacts and macOS Contacts sources, search and import.
 - [[Quick keys]] — speed-dial and BLF keys, pickup, ⌘1–⌘9.
 - [[Audio]] — devices, headset buttons, ringtone, hold music, sound events, audio test, echo cancellation, codecs, network settings that affect audio.
