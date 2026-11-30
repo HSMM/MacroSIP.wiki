@@ -4,6 +4,18 @@
 
 "MacroSIP cannot be opened because the developer cannot be verified": the app is signed ad hoc, not notarized. Right-click MacroSIP in Applications and choose **Open**, or run `xattr -dr com.apple.quarantine /Applications/MacroSIP.app` once. Details in [[Installation]]. Updates installed by the app itself open without this dialog.
 
+## MacroSIP quits right after launch on macOS 27
+
+Version 26.3.1 and older stop about half a second after every start on macOS 27, before the window appears, when **Headset buttons** is on (the default); the crash report says "Device has already been activated/cancelled". Fixed in 26.3.2 ([#14](https://github.com/HSMM/MacroSIP/issues/14)). The app cannot update itself because it never gets that far: install 26.3.2 or newer from the DMG or with Homebrew ([[Installation]]).
+
+If you have to stay on the old version, quit MacroSIP and set `audio.headsetButtons` to `false` in `~/Library/Application Support/MacroSIP/settings.json`. On a fresh install the file does not exist yet; create it with:
+
+```json
+{ "audio": { "headsetButtons": false } }
+```
+
+The app then starts, without the headset buttons. Do not switch **Headset buttons** back on in Settings › Audio before updating: the app quits again and keeps doing so until the file is edited.
+
 ## Nobody hears me: microphone permission
 
 The call panel shows "Microphone access is off" with **Open System Settings**. Allow MacroSIP under System Settings › Privacy & Security › Microphone. Because of the ad hoc signature macOS asks again after every update; allow it once more on the first call after updating. Then check the level meter in Settings › Audio while speaking.
