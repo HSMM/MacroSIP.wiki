@@ -1,17 +1,13 @@
 # Asterisk and FreePBX: SMS through chan_dongle
 
-**Warning.** This recipe follows the Asterisk and chan_dongle documentation and has not yet been tried on a live PBX. Treat it as a starting point and watch the Asterisk console (`asterisk -rvvv`) while you test.
+> **Note.** This recipe is based on the Asterisk and `chan_dongle` documentation and has not been tested on a live PBX. Watch the Asterisk console (`asterisk -rvvv`) while testing.
 
-## How it works
+## Message flow
 
-1. chan_dongle starts a dialplan channel for an incoming SMS in the context named by `context=` in `dongle.conf`, extension `sms`. The sender number is in `CALLERID(num)`, the text in `${SMS}`.
-2. The dialplan turns it into a SIP MESSAGE with `MessageSend` to the PJSIP endpoint (the extension number).
-3. Asterisk sends the MESSAGE to the Contact that the extension registered, the same path an INVITE takes. So it reaches MacroSIP while MacroSIP is registered as that extension.
-4. A reply from MacroSIP arrives at the PBX as a MESSAGE and lands in the endpoint's `message_context`. There the dialplan either forwards it to another extension or sends it out through the modem with `DongleSendSMS`.
+1. An incoming SMS runs extension `sms` in the dialplan context defined by `context=` in `dongle.conf` (sender in `CALLERID(num)`, text in `${SMS}`). `MessageSend` forwards it as a SIP `MESSAGE` to the registered `Contact` of MacroSIP's PJSIP endpoint.
+2. Replies from MacroSIP enter the endpoint's `message_context` and route either to another internal extension or out through the modem via `DongleSendSMS`. Without `message_context`, requests fall into the voice context and fail (**Not sent** with a SIP error code).
 
-## FreePBX
-
-FreePBX has no GUI for this. Put the dialplan into `/etc/asterisk/extensions_custom.conf` and the endpoint option into `/etc/asterisk/pjsip.endpoint_custom_post.conf`, then run `fwconsole reload`.
+In FreePBX, add these rules to `/etc/asterisk/extensions_custom.conf` and `/etc/asterisk/pjsip.endpoint_custom_post.conf`, then run `fwconsole reload`.
 
 ## Configuration
 
@@ -38,19 +34,13 @@ exten => _+X.,1,DongleSendSMS(dongle0,${EXTEN},${MESSAGE(body)})
 message_context=messages
 ```
 
-Replace `1001`, `dongle0` and the number pattern with your own.
+Replace `1001`, `dongle0`, and the number patterns with your own.
 
-## What to expect in MacroSIP
+## Limits
 
-- The SMS appears as a message from the phone number. Messages must be on in Settings › General › Messages.
-- A reply goes back through the same account.
-- **Sent** means the PBX accepted the message; the modem and the carrier decide the rest.
-- Without `message_context`, a message sent from MacroSIP lands in the extension's normal context and is usually refused. MacroSIP then shows **Not sent** with the SIP code.
-
-## Known limits
-
-- If the extension is registered from two devices, which one receives the MESSAGE depends on the Asterisk version and the AOR settings. Test it.
-- Messages are plain text only.
-- Long SMS are not joined.
+- Turn on **Text messages (SIP MESSAGE)** in **Settings › General › Messages** ([[Messages]]). **Sent** confirms PBX acceptance only; handset delivery depends on the modem and carrier.
+- Messages support plain text up to **2800 bytes** of UTF-8 without multipart SMS concatenation (segments arrive separately). When multiple devices register one extension, `MESSAGE` delivery depends on your Asterisk version and AOR settings.
 
 See also [[Messages]] and [[Troubleshooting]].
+
+Other pages: [[Home]] · [[Главная]] (Русский)

@@ -1,12 +1,6 @@
 # Installation
 
-## Requirements
-
-- macOS 14 (Sonoma) or newer.
-- A Mac with Apple Silicon or Intel. The app and the DMG are universal, so one download runs natively on both.
-- A SIP account: the server address, username and password from your phone provider or PBX administrator. Contacts and the call log work without an account.
-
-Both the Homebrew cask and the DMG are available from the 26.0.0 release; building from source is described in [[Building]].
+MacroSIP runs on macOS 14 (Sonoma) and newer. The universal binary (`arm64` and `x86_64`) runs natively on Apple Silicon and Intel. Placing calls requires a SIP account from a VoIP provider or PBX, while contacts and call history work right away. Building from source is covered in [[Building]].
 
 ## With Homebrew
 
@@ -15,60 +9,30 @@ brew tap hsmm/tap
 brew install --cask hsmm/tap/macrosip
 ```
 
-The cask installs the same signed DMG that GitHub Releases offers. The cask is marked `auto_updates`, so `brew upgrade` leaves an app alone that updates itself.
+The cask installs the release DMG from GitHub Releases and sets `auto_updates`, so `brew upgrade` skips the self-updating app.
 
 ## From the DMG
 
-1. Download `MacroSIP-<version>.dmg` from the [latest release](https://github.com/HSMM/MacroSIP/releases/latest).
-2. Open the DMG and drag MacroSIP onto the Applications folder.
-3. Open the app once as described below.
+Download `MacroSIP-<version>.dmg` from the [latest release](https://github.com/HSMM/MacroSIP/releases/latest) and drag **MacroSIP** to Applications.
 
-### First launch: the Gatekeeper step
+Because the app is currently signed ad hoc (pending Apple Developer ID notarization), clear Gatekeeper quarantine once on first launch:
 
-MacroSIP is signed ad hoc, not notarized with an Apple Developer ID, so macOS refuses to open it the first time ("cannot be opened because the developer cannot be verified"). Either of these works once:
+- Right-click (or Control-click) **MacroSIP** in Applications and choose **Open**;
+- or run `xattr -dr com.apple.quarantine /Applications/MacroSIP.app`.
 
-- Right-click (or Control-click) MacroSIP in Applications, choose **Open**, then confirm in the dialog.
-- Or remove the quarantine flag in Terminal:
+With no accounts configured, the main window offers **Add Account…** ([[Accounts]]) and the menu bar shows the Offline handset icon ([[Menu bar]]). Enable automatic startup in **Settings › General › Launch at login**.
 
-  ```sh
-  xattr -dr com.apple.quarantine /Applications/MacroSIP.app
-  ```
-
-After that the app opens normally. Developer ID signing and notarization are planned for a later release, when a signing identity is available.
-
-### First window
-
-With no accounts the main window shows "Add a SIP account to start calling" and an **Add Account…** button. The account editor is described in [[Accounts]]. The menu bar icon appears from the first launch, in the offline state.
-
-### Microphone permission
-
-MacroSIP asks for the microphone on the first call, not at launch. Choose **Allow**. If you decline, the call panel shows "Microphone access is off" with an **Open System Settings** button; allow MacroSIP under Privacy & Security › Microphone.
+**Microphone permission** is requested only when you place or answer a call: launching the app or ringing on an incoming call leaves the microphone closed, and a call cancelled via `CANCEL` stops ringing immediately without triggering a macOS prompt. If access was denied, the call panel provides a button to open **System Settings › Privacy & Security › Microphone**.
 
 ## Updates
 
-The app updates itself.
+Installed builds check for EdDSA-signed updates through Sparkle 8 seconds after launch and once a day thereafter. Check manually via **MacroSIP › Check for Updates…** or **Settings › General**, where **Include release candidates** opts into pre-release builds. Updates ask for confirmation and wait for active calls to end before relaunching. Because ad-hoc signing binds macOS microphone permission to the binary hash, macOS asks for microphone access again on the first call after each update.
 
-| What | Where | Behaviour |
-|---|---|---|
-| Automatic check | automatic | MacroSIP checks at launch and then once a day, and asks before installing. |
-| Check right away | MacroSIP menu › **Check for Updates…**, or Settings › General › Updates › **Check Now** | The last check date is shown as "Last checked …" or "Not checked yet". |
-| Turn the automatic check off | Settings › General › Updates › **Check for updates automatically** | "At launch and once a day. MacroSIP asks before installing an update." |
-| Release candidates | Settings › General › Updates › **Include release candidates** | "Test builds of the next version, offered before it is final." On by default when the running build is itself a release candidate, otherwise off. |
+## Data and uninstalling
 
-Updates are signed (EdDSA) and verified before they are installed, and the updated app opens without the first-launch dialog. An update found during a call waits until the last call ends; "Install and Relaunch" during a call waits too. Quitting with a call in progress asks "End the call and quit?".
+Remove **MacroSIP** from Applications or run `brew uninstall --cask macrosip`. For a complete cleanup, delete user data manually:
 
-Because the app is signed ad hoc, macOS ties the microphone permission to the exact build. **After each update macOS asks for microphone access again**; allow it once more on the first call. This stops once the app is signed with a Developer ID.
-
-"Updates work only in the installed app": a build run from a build folder or started with a mock engine does not check for updates.
-
-## Launch at login
-
-Settings › General › **Launch at login** registers MacroSIP as a login item. There is no prompt about this on first run. If macOS needs your approval, the row says "Allow MacroSIP in System Settings › General › Login Items." with an **Open Login Items…** button.
-
-## Where the log file is
-
-MacroSIP writes `~/Library/Logs/MacroSIP/MacroSIP.log`, 2 MB per file, 3 files kept. Settings › General has **Open Log Folder** (reveals the log in Finder) and **Copy Diagnostics** (versions, accounts and settings without passwords, ready to paste into a bug report). Both sit in the collapsed **Advanced** group at the bottom of the General pane, under the header "Troubleshooting". See [[Troubleshooting]] for how to use them.
-
-## Uninstalling
-
-Drag MacroSIP out of Applications (or `brew uninstall --cask macrosip`). Your data stays in `~/Library/Application Support/MacroSIP/` (accounts, contacts, call log, settings as JSON) and in the login Keychain (passwords, service `com.hsmm.macrosip`); recordings stay in `~/Music/MacroSIP Recordings` unless you chose another folder. Delete those by hand if you want a clean removal.
+- `~/Library/Application Support/MacroSIP/` — JSON files for settings, accounts, contacts, and call history;
+- Login Keychain (`com.hsmm.macrosip`) — saved account and directory passwords;
+- `~/Library/Logs/MacroSIP/` — `MacroSIP.log` files ([[Troubleshooting]]);
+- `~/Music/MacroSIP Recordings` (or your custom folder) — call recordings.
